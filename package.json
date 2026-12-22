@@ -1,0 +1,62 @@
+{
+  "name": "@denkschuldt/agent-glyph",
+  "version": "1.0.0-rc.2",
+  "description": "Framework-agnostic SVG state animations for AI agents",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./index.mjs",
+      "default": "./index.mjs"
+    }
+  },
+  "types": "./types/index.d.ts",
+  "files": [
+    "index.mjs",
+    "types",
+    "README.md",
+    "LICENSE",
+    "AGENTS.md",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "svg",
+    "agent",
+    "ai",
+    "animation",
+    "status",
+    "microinteractions"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "tag": "next"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write src scripts eslint.config.mjs tsconfig.json",
+    "format:check": "prettier --check src scripts eslint.config.mjs tsconfig.json",
+    "lint": "eslint src --max-warnings 0",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build-test-modules.mjs && node --test tests/*.test.mjs",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run build && npm test",
+    "prepack": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DenkSchuldt/Agent-Glyph.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DenkSchuldt/Agent-Glyph/issues"
+  },
+  "homepage": "https://github.com/DenkSchuldt/Agent-Glyph#readme"
+}
