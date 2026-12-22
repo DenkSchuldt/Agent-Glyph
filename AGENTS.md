@@ -31,3 +31,7 @@ Use createAgentGlyph(host, options), retain the instance, call setState on obser
 When only busy is known use waiting (or a generic explicit text label), not fabricated detailed activity. For parallel tasks choose the most relevant foreground state; optionally render independent glyphs. Preserve errors/cancellation; do not claim success until confirmed.
 
 Validate install, initial render, one instance, rapid transitions, reduced motion, mobile sizing, cleanup, and accessible status labels. Do not add a framework or animation dependency solely for this component. Do not publish to npm without owner's authorization.
+
+## Repository workflow
+
+Create a new branch and open a pull request for every change. Never commit directly to `main`.
