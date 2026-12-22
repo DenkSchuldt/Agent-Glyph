@@ -2,6 +2,12 @@
 
 Framework-agnostic SVG state transitions for AI agents. Release candidate 1.0.0-rc.2. Not yet published to the npm registry. Package name: `@denkschuldt/agent-glyph`.
 
+<p align="center">
+  <img src="docs/transitions.gif" width="360" alt="AgentGlyph smoothly transforms through Idle, Thinking, Searching, Reading, Planning, Delegating, Building, Verifying, Responding and Success." />
+</p>
+
+The preview uses the real AgentGlyph renderer in a single continuous sequence.
+
 ## Install the candidate locally
 
 From a checkout of this repository, run `npm ci` and `npm pack` to build the local tarball. In your consuming project, install it with:
