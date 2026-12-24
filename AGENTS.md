@@ -1,7 +1,6 @@
 # AgentGlyph integration instructions
 
-Version: 1.0.0-rc.2 (local release candidate; npm registry publication not yet confirmed).
-Install the downloaded .tgz with npm install ./denkschuldt-agent-glyph-1.0.0-rc.2.tgz. Intended scope: @denkschuldt/agent-glyph. After confirmed registry publication, use npm install @denkschuldt/agent-glyph@next.
+Version: 1.0.0. Install with `npm install @denkschuldt/agent-glyph`.
 Use createAgentGlyph(host, options), retain the instance, call setState on observed transitions, destroy on unmount. Never create a new SVG on every event. React is optional; use an effect and DOM ref if the host project uses React. Keep unrelated UI intact. No network calls or telemetry are required.
 
 ## Event to state mapping
