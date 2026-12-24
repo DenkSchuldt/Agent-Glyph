@@ -1,6 +1,6 @@
 {
   "name": "@denkschuldt/agent-glyph",
-  "version": "1.0.0-rc.2",
+  "version": "1.0.0",
   "description": "Framework-agnostic SVG state animations for AI agents",
   "type": "module",
   "license": "MIT",
@@ -31,7 +31,7 @@
   "sideEffects": false,
   "publishConfig": {
     "access": "public",
-    "tag": "next"
+    "tag": "latest"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

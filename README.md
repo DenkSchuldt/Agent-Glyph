@@ -1,21 +1,20 @@
 # AgentGlyph
 
-Framework-agnostic SVG state transitions for AI agents. Release candidate 1.0.0-rc.2. Not yet published to the npm registry. Package name: `@denkschuldt/agent-glyph`.
+Framework-agnostic, animated SVG state indicators for AI agents. Express 22 lifecycle states with smooth, interruptible transitions, from a compact 24 px status icon to a larger companion. Zero runtime dependencies.
 
 <p align="center">
-  <img src="docs/transitions.gif" width="360" alt="AgentGlyph smoothly transforms through Idle, Thinking, Searching, Reading, Planning, Delegating, Building, Verifying, Responding and Success." />
+  <img src="docs/transitions.gif" width="100%" alt="AgentGlyph smoothly transforms through Idle, Thinking, Searching, Reading, Planning, Delegating, Building, Verifying, Responding and Success." />
 </p>
 
 The preview uses the real AgentGlyph renderer in a single continuous sequence.
 
-## Install the candidate locally
+## Installation
 
-From a checkout of this repository, run `npm ci` and `npm pack` to build the local tarball. In your consuming project, install it with:
 ```sh
-npm install ./denkschuldt-agent-glyph-1.0.0-rc.2.tgz
+npm install @denkschuldt/agent-glyph
 ```
 
-Once the owner publishes the release candidate to npm (tag: next), install with `npm install @denkschuldt/agent-glyph@next`. The untagged command is reserved for the stable release.
+AgentGlyph works with vanilla JavaScript, TypeScript and any UI framework. It requires a browser DOM to mount, but importing it is safe in server-rendered applications.
 
 ## Usage
 
@@ -29,13 +28,28 @@ const glyph = createAgentGlyph(host, {
   state: 'idle', size: 80
 });
 
-glyph.setState('listening');
+// Call when your application's actual state changes:
 glyph.setState('thinking');
-glyph.setState('responding');
-glyph.destroy(); // on unmount
+
+// Later, when a textual response begins:
+// glyph.setState('responding');
+
+// When the host is removed:
+// glyph.destroy();
 ```
 
-No React dependency. For React use a DOM ref and effect, call destroy in cleanup, and setState from the application's real state. Importing the module on the server is safe; mount only in a browser.
+No React dependency. In React, mount one instance with a DOM ref and an effect, update it with `setState` when your application's state changes, and call `destroy` in cleanup.
+
+## States
+
+`idle`, `thinking`, `reading`, `searching`, `planning`, `building`,
+`executing`, `responding`, `waiting`, `success`, `error`, `cancelled`,
+`delegating`, `verifying`, `debugging`, `retrying`, `approval`,
+`analyzing`, `summarizing`, `listening`, `speaking`, `connecting`.
+
+## Agent-first onboarding
+
+Ask your coding agent to install AgentGlyph, read [AGENTS.md](AGENTS.md), and integrate one persistent glyph using your existing lifecycle events. Map only states your application actually observes, respect reduced motion, and clean up the instance when its host unmounts.
 
 ## Options
 
